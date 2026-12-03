@@ -1,0 +1,74 @@
+::group::Engine (Go)
+go version go1.27.4 linux/amd64
+go: downloading golang.org/x/net v0.63.0
+go: downloading golang.org/x/image v0.48.0
+go: downloading github.com/go-shiori/go-readability v0.0.0-20251205110129-5db1dc9836f0
+go: downloading github.com/go-shiori/dom v0.0.0-20230515143342-73569d674e1c
+go: downloading github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
+go: downloading github.com/andybalholm/cascadia v1.3.3
+go: downloading github.com/gogs/chardet v0.0.0-20211120154057-b7413eaefb8f
+go: downloading golang.org/x/text v0.44.0
+go: module github.com/go-shiori/go-readability is deprecated: use codeberg.org/readeck/go-readability/v2 instead.
+go: upgraded go 1.24 => 1.26.0
+go: added github.com/andybalholm/cascadia v1.3.3
+go: added github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
+go: added github.com/go-shiori/dom v0.0.0-20230515143342-73569d674e1c
+go: added github.com/go-shiori/go-readability v0.0.0-20251205110129-5db1dc9836f0
+go: added github.com/gogs/chardet v0.0.0-20211120154057-b7413eaefb8f
+go: added golang.org/x/image v0.48.0
+go: added golang.org/x/net v0.63.0
+go: added golang.org/x/text v0.44.0
+go: downloading github.com/sergi/go-diff v1.1.0
+go: downloading github.com/stretchr/testify v1.7.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+-rwxr-xr-x 1 runner runner 9633952 Dec  3 13:19 app/assets/engine
+::endgroup::
+::group::Smoke test
+home ok (2018 bytes)
+example: HTTP 200, 737 bytes, <script>: 0, on*-handler: 0, direct external refs: 0
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>img,video{max-width:100%!important;height:auto!important}
+table{max-width:100%}pre{white-space:pre-wrap;word-wrap:break-word}
+.lb-embed{padding:6px;border:1px dashe
+
+wikipedia: HTTP 200, 1422640 bytes, <script>: 0, on*-handler: 0, direct external refs: 0
+<!DOCTYPE html><html class="client-nojs minerva-badge-clientpref-0 skin-theme-clientpref-day mf-font-size-clientpref-small mw-mf-amc-clientpref-0 mf-expand-sections-clientpref-0 skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="de" dir="ltr"><head><meta charset="utf-8"/><me
+
+tagesschau: HTTP 200, 305930 bytes, <script>: 0, on*-handler: 0, direct external refs: 0
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>img,video{max-width:100%!important;height:auto!important}
+table{max-width:100%}pre{white-space:pre-wrap;word-wrap:break-word}
+.
+
+plainhttp: HTTP 200, 1404 bytes, <script>: 0, on*-handler: 0, direct external refs: 0
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unverschlüsselte Seite</title><style>body{font-family:sans-serif;margin:0;padding:16px;color:#222;background:#fafafa;line-height:1.45}
+h1{font-size:22px;margin:8px 0 12px}p{ma
+
+reader: HTTP 200, 340779 bytes, <script>: 0, on*-handler: 0, direct external refs: 0
+<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>body{font-family:sans-serif;font-size:16px;line-height:1.5;margin:10px;color:#111;background:#fff;word-wrap:break-word}
+a{color:#0645ad}img{max-width:100%;height:auto}table{b
+
+grep: write error: Broken pipe
+image: HTTP 200 image/png 3514 bytes
+forbidden without token: 403
+loopback blocked: 400
+--- engine log
+ENGINE_READY 33127
+::endgroup::
+::group::CA bundle
+::endgroup::
+::group::APK
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
+platform:    /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+total 4080
+drwxr-xr-x 2 runner runner    4096 Dec  3 13:20 .
+drwxr-xr-x 9 runner runner    4096 Dec  3 13:18 ..
+-rw-r--r-- 1 runner runner 4149864 Dec  3 13:20 LegacyBrowser.apk
+-rw-r--r-- 1 runner runner     504 Dec  3 13:19 go.mod
+-rw-r--r-- 1 runner runner    8907 Dec  3 13:19 go.sum
+::endgroup::
