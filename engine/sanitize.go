@@ -79,6 +79,16 @@ func setAttr(n *html.Node, key, val string) {
 	n.Attr = append(n.Attr, html.Attribute{Key: key, Val: val})
 }
 
+func removeAttr(n *html.Node, key string) {
+	out := n.Attr[:0]
+	for _, a := range n.Attr {
+		if !strings.EqualFold(a.Key, key) {
+			out = append(out, a)
+		}
+	}
+	n.Attr = out
+}
+
 func elem(tag string, attrs ...string) *html.Node {
 	n := &html.Node{Type: html.ElementNode, Data: tag, DataAtom: atom.Lookup([]byte(tag))}
 	for i := 0; i+1 < len(attrs); i += 2 {
@@ -320,7 +330,11 @@ func (z *sanitizer) element(parent, n *html.Node) {
 	switch tag {
 	case "a", "area":
 		if h := getAttr(n, "href"); h != "" {
-			setAttr(n, "href", z.pageLink(h))
+			if link := z.pageLink(h); link != "" {
+				setAttr(n, "href", link)
+			} else {
+				removeAttr(n, "href") // javascript: & co. – keep the text, drop the link
+			}
 		}
 	case "img", "input":
 		src := getAttr(n, "src")

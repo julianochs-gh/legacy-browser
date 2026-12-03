@@ -37,7 +37,7 @@ fail=0
 check_page() { # url name
   local f="build/page-$2.html"
   local code
-  code=$(curl -s -o "$f" -w '%{http_code}' "$B/v?u=$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1")")
+  code=$(curl -sL -o "$f" -w '%{http_code}' "$B/v?u=$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1")")
   local scripts; scripts=$(grep -oic '<script' "$f" || true)
   local handlers; handlers=$(grep -oiE '\son[a-z]+=' "$f" | wc -l || true)
   local external; external=$(grep -oiE '(src|href)="https?://' "$f" | wc -l || true)
@@ -47,13 +47,13 @@ check_page() { # url name
 }
 curl -fsS "$B/home" -o build/home.html && echo "home ok ($(wc -c < build/home.html) bytes)"
 check_page "https://example.com/" example
-check_page "https://de.m.wikipedia.org/wiki/Berlin" wikipedia
+check_page "https://de.wikipedia.org/wiki/Berlin" wikipedia
 check_page "https://www.tagesschau.de/" tagesschau
 check_page "http://neverssl.com/" plainhttp
 curl -s "$B/set?mode=reader" >/dev/null
-check_page "https://de.m.wikipedia.org/wiki/Android_(Betriebssystem)" reader
+check_page "https://de.wikipedia.org/wiki/Android_(Betriebssystem)" reader
 curl -s "$B/set?mode=normal" >/dev/null
-IMG=$(grep -oE "/tok/i\?u=[^\"']+" build/page-wikipedia.html | head -1 | sed 's/&amp;/\&/g')
+IMG=$( (grep -oE "/tok/i\?u=[^\"']+" build/page-wikipedia.html || true) | head -1 | sed 's/&amp;/\&/g')
 if [ -n "$IMG" ]; then
   curl -s -o build/img.bin -w 'image: HTTP %{http_code} %{content_type} %{size_download} bytes\n' "http://127.0.0.1:${PORT}${IMG}"
 fi

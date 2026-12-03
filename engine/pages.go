@@ -52,7 +52,7 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 <input type="submit" value="Suchen">
 </form>
 <div class="box"><b>Schnellzugriff</b><ul class="q">` +
-		link("Wikipedia", "https://de.m.wikipedia.org/") +
+		link("Wikipedia", "https://de.wikipedia.org/") +
 		link("tagesschau.de", "https://www.tagesschau.de/") +
 		link("Wetter (wttr.in)", "https://wttr.in/?format=4") +
 		`</ul></div>
